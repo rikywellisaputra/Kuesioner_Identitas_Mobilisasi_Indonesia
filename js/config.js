@@ -5,7 +5,7 @@
  */
 window.APP_CONFIG = {
   // Ganti dengan URL Web App Google Apps Script Anda (berakhiran /exec).
-  APPS_SCRIPT_URL: "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz6qe3n1tvZCnZn5sjE5-OcNvMdcEyvw2nKhMA3GxKYxb9iLidLe8IsbFftVnz1Z2Fq/exec",
 
   INSTRUMENT_VERSION: "pilot-v1.0",
 

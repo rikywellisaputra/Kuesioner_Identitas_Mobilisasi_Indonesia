@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Identitas sebagai Instrumen Mobilisasi Politik di Indonesia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <p class="uni" id="uni"></p>
+        <h1 id="site-title"></h1>
+      </div>
+      <div class="lang" id="lang-switch" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id">ID</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-text"></span>
+        <span id="progress-pct"></span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="bar" id="bar"></div>
+      </div>
+    </div>
+
+    <ol class="stepper" id="stepper"></ol>
+
+    <div id="notice" class="notice error" role="alert" hidden></div>
+
+    <form id="survey" novalidate autocomplete="off">
+      <div id="steps"></div>
+
+      <!-- Honeypot: kolom ini disembunyikan dari responden. Jika terisi, server menolak pengiriman. -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="nav" id="nav">
+        <button type="button" class="btn ghost" id="btn-back" hidden></button>
+        <button type="button" class="btn primary" id="btn-next" hidden></button>
+        <button type="button" class="btn primary" id="btn-submit" hidden></button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer"></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/texts.js"></script>
+  <script src="js/instrument.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

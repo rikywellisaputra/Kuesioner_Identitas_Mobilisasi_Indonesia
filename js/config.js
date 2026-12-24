@@ -9,7 +9,7 @@ window.APP_CONFIG = {
 
   INSTRUMENT_VERSION: "pilot-v1.0",
 
-  RESEARCHER_NAME: "Dr. Riky Welli Saputra",
+  RESEARCHER_NAME: "Riky Welli Saputra",
   UNIVERSITY_ID: "Kazan (Volga Region) Federal University — Department of Social and Political Sciences",
 
   // Isi dengan email peneliti. Kosongkan ("") jika tidak ingin ditampilkan.

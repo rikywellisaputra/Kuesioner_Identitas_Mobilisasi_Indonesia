@@ -118,7 +118,7 @@ window.INSTRUMENT = {
         { code: 2, id: "ASN", en: "Civil servant (ASN)" },
         { code: 3, id: "Pegawai swasta", en: "Private sector employee" },
         { code: 4, id: "Wiraswasta", en: "Self-employed" },
-        { code: 5, id: "Petani/Nelayan", en: "Farmer/Fisher" },
+        { code: 5, id: "Tidak Bekerja", en: "Not Working" },
         { code: 6, id: "Lainnya", en: "Other" }
       ]
     },

@@ -220,7 +220,7 @@ function setupSheets() {
   rows.push(['gender', 'Jenis kelamin', 'Gender', '1 = Laki-laki; 2 = Perempuan; 3 = Memilih tidak menjawab', 'opsional']);
   rows.push(['province', 'Provinsi tempat tinggal', 'Province of residence', '1–38 sesuai urutan daftar provinsi di instrumen', 'opsional']);
   rows.push(['education', 'Pendidikan terakhir', 'Highest education', '1 = SD; 2 = SMP; 3 = SMA/SMK; 4 = Diploma; 5 = S1; 6 = S2; 7 = S3', 'opsional']);
-  rows.push(['occupation', 'Pekerjaan', 'Occupation', '1 = Pelajar/Mahasiswa; 2 = ASN; 3 = Pegawai swasta; 4 = Wiraswasta; 5 = Petani/Nelayan; 6 = Lainnya', 'opsional']);
+  rows.push(['occupation', 'Pekerjaan', 'Occupation', '1 = Pelajar/Mahasiswa; 2 = ASN; 3 = Pegawai swasta; 4 = Wiraswasta; 5 = Tidak bekerja; 6 = Lainnya', 'opsional']);
   rows.push(['social_media_use', 'Menggunakan media sosial', 'Uses social media', '1 = Ya; 2 = Tidak', 'opsional']);
   rows.push(['daily_social_media_hours', 'Rata-rata penggunaan media sosial per hari', 'Average daily social media use', '1 = Kurang dari 1 jam; 2 = 1–2 jam; 3 = 3–4 jam; 4 = 5–6 jam; 5 = Lebih dari 6 jam', 'opsional']);
   INDICATOR_META.forEach(function (m) {

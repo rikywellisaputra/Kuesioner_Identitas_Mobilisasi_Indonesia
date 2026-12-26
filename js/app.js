@@ -132,7 +132,7 @@
       ['exit', 'benefitStop']
     ];
     return '<div class="benefits">' + items.map(function (b) {
-      return '<div class="benefit"><span class="b-icon">' + (ART.icons ? ART.icons[b[0]] : '') + '</span>' +
+      return '<div class="benefit"><span class="b-icon b-' + items.indexOf(b) + '">' + (ART.icons ? ART.icons[b[0]] : '') + '</span>' +
              '<div><strong>' + esc(t(b[1] + 'T')) + '</strong><span>' + esc(t(b[1] + 'D')) + '</span></div></div>';
     }).join('') + '</div>';
   }
@@ -203,7 +203,7 @@
     var n = idx - 1; // 1..5
     var labels = s.scale === 'freq' ? TX[state.lang].freqLabels : TX[state.lang].agreeLabels;
     var h = '<div class="section-head">' +
-              '<div class="section-art">' + ((ART.sections && ART.sections[s.key]) || '') + '</div>' +
+              '<div class="section-art" data-sec="' + s.key + '">' + ((ART.sections && ART.sections[s.key]) || '') + '</div>' +
               '<div><p class="kicker">' + esc(partOf(n)) + '</p><h2 id="h' + idx + '">' + esc(plainTitle(s)) + '</h2></div>' +
             '</div>';
     h += sectionDots(n - 1);

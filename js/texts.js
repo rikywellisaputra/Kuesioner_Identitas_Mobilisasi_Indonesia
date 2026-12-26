@@ -58,6 +58,18 @@ window.TEXTS = {
     notConfigured: "Website belum terhubung ke server penyimpanan. Silakan hubungi peneliti.",
     submitFail: "Jawaban belum berhasil dikirim. Periksa koneksi internet Anda, lalu tekan Kirim Jawaban lagi. Jawaban Anda belum hilang.",
 
+    heroSub: "Kuesioner Penelitian Akademik — Uji Coba (Pilot)",
+    partOf: "Bagian {n} dari {total}",
+    sectionDone: "Bagian ini sudah lengkap",
+    benefitVoluntaryT: "Sukarela",
+    benefitVoluntaryD: "Anda bebas memutuskan untuk ikut serta.",
+    benefitAnonT: "Anonim",
+    benefitAnonD: "Nama dan identitas pribadi tidak dikumpulkan.",
+    benefitAccessT: "Akses terbatas",
+    benefitAccessD: "Jawaban hanya diakses oleh tim peneliti.",
+    benefitStopT: "Boleh berhenti",
+    benefitStopD: "Anda dapat keluar kapan saja sebelum menekan Kirim.",
+    summarySection: "Ringkasan per bagian",
     thanksTitle: "Terima Kasih",
     thanksText: "Terima kasih atas partisipasi Anda. Jawaban Anda telah berhasil dikirim."
   },
@@ -120,6 +132,18 @@ window.TEXTS = {
     notConfigured: "This website is not yet connected to the storage server. Please contact the researcher.",
     submitFail: "Your responses could not be submitted yet. Please check your internet connection and press Submit Responses again. Your answers have not been lost.",
 
+    heroSub: "Academic Research Questionnaire — Pilot Test",
+    partOf: "Part {n} of {total}",
+    sectionDone: "This section is complete",
+    benefitVoluntaryT: "Voluntary",
+    benefitVoluntaryD: "You are free to decide whether to take part.",
+    benefitAnonT: "Anonymous",
+    benefitAnonD: "Your name and personal identity are not collected.",
+    benefitAccessT: "Limited access",
+    benefitAccessD: "Responses are only accessed by the research team.",
+    benefitStopT: "You may stop",
+    benefitStopD: "You can leave at any time before pressing Submit.",
+    summarySection: "Summary by section",
     thanksTitle: "Thank You",
     thanksText: "Thank you for your participation. Your responses have been successfully submitted."
   }

@@ -9,6 +9,7 @@
   var CFG = window.APP_CONFIG || {};
   var TX = window.TEXTS;
   var INS = window.INSTRUMENT;
+  var ART = window.ART || {};
 
   // Peta langkah: 0 persetujuan, 1 demografi, 2–6 lima konstruk, 7 tinjau & kirim, 8 selesai
   var SECTIONS = INS.sections;
@@ -21,6 +22,7 @@
   var ITEM_COUNT = SECTIONS.reduce(function (n, s) { return n + s.items.length; }, 0);
   var REVIEW_STEP = 7;
   var DONE_STEP = 8;
+  var RING_LEN = 2 * Math.PI * 26;
 
   var state = {
     lang: 'id',
@@ -64,6 +66,10 @@
   function demoFilledCount() {
     return DEMO.filter(function (d) { var v = state.demo[d.key]; return v !== undefined && v !== ''; }).length;
   }
+  function sectionAnswered(s) { return s.items.every(function (it) { return !!state.answers[it.code]; }); }
+  function sectionCount(s) { return s.items.filter(function (it) { return !!state.answers[it.code]; }).length; }
+  function plainTitle(s) { return L(s.title).replace(/^(Bagian|Part) \d+\.\s*/, ''); }
+  function partOf(n) { return fill(t('partOf'), { n: n, total: SECTIONS.length }); }
   function isAgeValid(a) {
     var n = Number(a);
     return a !== '' && a !== undefined && a !== null && Number.isInteger(n) && n >= 18 && n <= 100;
@@ -78,6 +84,8 @@
     document.title = t('siteTitle');
     $('uni').textContent = CFG.UNIVERSITY_ID || '';
     $('site-title').textContent = t('siteTitle');
+    $('hero-sub').textContent = t('heroSub');
+    $('hero-art').innerHTML = ART.hero || '';
     $('lang-switch').hidden = !CFG.ENGLISH_ENABLED;
     document.querySelectorAll('#lang-switch button').forEach(function (b) {
       var on = b.getAttribute('data-lang') === state.lang;
@@ -116,6 +124,19 @@
     ol.innerHTML = html;
   }
 
+  function benefitsHtml() {
+    var items = [
+      ['heart', 'benefitVoluntary'],
+      ['eye', 'benefitAnon'],
+      ['lock', 'benefitAccess'],
+      ['exit', 'benefitStop']
+    ];
+    return '<div class="benefits">' + items.map(function (b) {
+      return '<div class="benefit"><span class="b-icon">' + (ART.icons ? ART.icons[b[0]] : '') + '</span>' +
+             '<div><strong>' + esc(t(b[1] + 'T')) + '</strong><span>' + esc(t(b[1] + 'D')) + '</span></div></div>';
+    }).join('') + '</div>';
+  }
+
   function stepConsent() {
     var paras = TX[state.lang].consentParas.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
     var screenOpts = [{ v: 'yes', l: t('yes') }, { v: 'no', l: t('no') }].map(function (o) {
@@ -123,8 +144,10 @@
              (state.screening === o.v ? ' checked' : '') + '><span class="lbl">' + esc(o.l) + '</span></label>';
     }).join('');
     var screenInvalid = state.invalid.screening ? ' invalid' : '';
-    return '<h2 id="h0">' + esc(t('consentTitle')) + '</h2>' +
+    return '<div class="step-art">' + (ART.consent || '') + '</div>' +
+      '<h2 id="h0">' + esc(t('consentTitle')) + '</h2>' +
       '<p class="lead">' + esc(t('studyTitle')) + '</p>' + paras +
+      benefitsHtml() +
       '<div class="consent-box' + (state.invalid.consent ? ' invalid' : '') + '">' +
         '<label class="check"><input type="checkbox" data-kind="consent"' + (state.consent ? ' checked' : '') + '>' +
         '<span>' + esc(t('consentCheck')) + ' <span class="req">*</span></span></label>' +
@@ -169,17 +192,34 @@
     return html;
   }
 
+  function sectionDots(activeIdx) {
+    return '<ol class="dots" aria-hidden="true">' + SECTIONS.map(function (s, i) {
+      var cls = (i === activeIdx ? 'cur' : '') + (sectionAnswered(s) ? ' ok' : '');
+      return '<li class="' + cls.trim() + '" title="' + esc(plainTitle(s)) + '"></li>';
+    }).join('') + '</ol>';
+  }
+
   function stepSection(s, idx) {
+    var n = idx - 1; // 1..5
     var labels = s.scale === 'freq' ? TX[state.lang].freqLabels : TX[state.lang].agreeLabels;
-    var h = '<h2 id="h' + idx + '">' + esc(L(s.title)) + '</h2>';
+    var h = '<div class="section-head">' +
+              '<div class="section-art">' + ((ART.sections && ART.sections[s.key]) || '') + '</div>' +
+              '<div><p class="kicker">' + esc(partOf(n)) + '</p><h2 id="h' + idx + '">' + esc(plainTitle(s)) + '</h2></div>' +
+            '</div>';
+    h += sectionDots(n - 1);
     if (s.intro) h += '<p class="hint">' + esc(L(s.intro)) + '</p>';
     h += '<p class="hint">' + esc(t(s.scale === 'freq' ? 'freqNote' : 'agreeNote')) + '</p>';
+    if (sectionAnswered(s)) h += doneBannerHtml();
     s.items.forEach(function (it) {
       var bad = !!state.invalid[it.code];
       var opts = labels.map(function (lbl, k) {
         var v = k + 1;
+        var bars = [1, 2, 3, 4, 5].map(function (b) {
+          return '<i class="' + (b <= v ? 'on' : '') + '" style="height:' + (6 + b * 3) + 'px"></i>';
+        }).join('');
         return '<label class="opt"><input type="radio" name="' + it.code + '" data-kind="likert" data-code="' + it.code +
                '" value="' + v + '"' + (state.answers[it.code] === v ? ' checked' : '') + '>' +
+               '<span class="bars" aria-hidden="true">' + bars + '</span>' +
                '<span class="num">' + v + '</span><span class="lbl">' + esc(lbl) + '</span></label>';
       }).join('');
       h += '<fieldset class="item' + (bad ? ' invalid' : '') + '" data-code="' + it.code + '">' +
@@ -190,18 +230,29 @@
     return h;
   }
 
+  function doneBannerHtml() {
+    return '<div class="done-banner" role="status">✓ ' + esc(t('sectionDone')) + '</div>';
+  }
+
   function stepReview() {
+    var rows = SECTIONS.map(function (s) {
+      var c = sectionCount(s);
+      return '<li class="' + (c === s.items.length ? 'ok' : '') + '"><span>' + esc(plainTitle(s)) + '</span>' +
+             '<b>' + c + ' / ' + s.items.length + '</b></li>';
+    }).join('');
     return '<h2 id="h7">' + esc(t('reviewTitle')) + '</h2>' +
       '<p class="hint">' + esc(t('reviewHint')) + '</p>' +
       '<div class="summary">' +
         '<div><strong>' + answeredCount() + ' / ' + ITEM_COUNT + '</strong><span>' + esc(t('answeredLabel')) + '</span></div>' +
         '<div><strong>' + demoFilledCount() + ' / ' + DEMO.length + '</strong><span>' + esc(t('demoFilledLabel')) + '</span></div>' +
       '</div>' +
+      '<p class="kicker">' + esc(t('summarySection')) + '</p>' +
+      '<ul class="sec-sum">' + rows + '</ul>' +
       '<p class="ack">' + esc(t('submitNote')) + '</p>';
   }
 
   function stepDone() {
-    return '<div class="thanks"><div class="tick" aria-hidden="true">✓</div>' +
+    return '<div class="thanks">' + (ART.done || '') +
       '<h2 id="h8">' + esc(t('thanksTitle')) + '</h2>' +
       '<p>' + esc(t('thanksText')) + '</p></div>';
   }
@@ -222,8 +273,11 @@
     $('progress-wrap').hidden = state.step >= DONE_STEP;
     $('bar').style.width = pct + '%';
     $('progress-text').textContent = fill(t('progressText'), { n: n, total: ITEM_COUNT });
-    $('progress-pct').textContent = pct + '%';
     $('progress-track').setAttribute('aria-valuenow', String(pct));
+    var ring = $('ring');
+    ring.style.strokeDasharray = String(RING_LEN);
+    ring.style.strokeDashoffset = String(RING_LEN * (1 - pct / 100));
+    $('ring-pct').textContent = pct + '%';
   }
 
   function renderNav() {
@@ -254,6 +308,28 @@
     renderStepper();
     renderProgress();
     renderNav();
+  }
+
+  // Perbarui tanda bagian selesai tanpa merender ulang (agar fokus keyboard tidak hilang).
+  function refreshSectionUI(code) {
+    SECTIONS.forEach(function (s, i) {
+      if (!s.items.some(function (it) { return it.code === code; })) return;
+      var step = document.querySelector('.step[data-step="' + (i + 2) + '"]');
+      if (!step) return;
+      var existing = step.querySelector('.done-banner');
+      if (sectionAnswered(s) && !existing) {
+        var first = step.querySelector('fieldset');
+        if (first) first.insertAdjacentHTML('beforebegin', doneBannerHtml());
+      } else if (!sectionAnswered(s) && existing) {
+        existing.remove();
+      }
+    });
+    document.querySelectorAll('.dots').forEach(function (ol) {
+      var lis = ol.querySelectorAll('li');
+      SECTIONS.forEach(function (s, i) {
+        if (lis[i]) lis[i].classList.toggle('ok', sectionAnswered(s));
+      });
+    });
   }
 
   function focusFirstInvalid() {
@@ -430,8 +506,10 @@
     if (!kind) return;
 
     if (kind === 'likert') {
-      state.answers[el.getAttribute('data-code')] = Number(el.value);
-      clearInvalid(el.getAttribute('data-code'), el);
+      var code = el.getAttribute('data-code');
+      state.answers[code] = Number(el.value);
+      clearInvalid(code, el);
+      refreshSectionUI(code);
     } else if (kind === 'consent') {
       state.consent = el.checked;
       clearInvalid('consent', el);
